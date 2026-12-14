@@ -71,6 +71,14 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: "Work Sans Project";
+    src: url("../assets/fonts/work-sans-semibold-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 600;
+    font-display: swap;
+}
+
 /* Fælles designværdier og grundlayout */
 :root {
     --ink: #372c27;
@@ -434,7 +442,9 @@ a {
     overflow-wrap: anywhere;
 }
 
-.project-copy h2 {
+.project-copy :is(h2, h3) {
+    margin: 0;
+    font-family: var(--heading-font), serif;
     font-size: 1.172rem;
     font-weight: 600;
     /* En større optisk størrelse matcher Figma-overskrifternes bredde. */
@@ -474,6 +484,158 @@ a {
     line-height: 1.2857;
     letter-spacing: -0.04em;
     text-align: center;
+}
+
+/* Projektsider: fortælling, dokumentation og relaterede kort */
+.case-story,
+.case-intro,
+.case-text-grid,
+.case-process,
+.case-comparison,
+.case-related-content {
+    display: grid;
+}
+
+.case-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-block-end: 2.5rem;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.case-hero {
+    position: relative;
+    display: block;
+    aspect-ratio: 13 / 6;
+    overflow: hidden;
+    border: var(--outline);
+}
+
+.case-hero--halloween img {
+    /* Projektets banner bruger et bredere udsnit end portfoliokortet. */
+    position: absolute;
+    top: -74.99%;
+    left: -26.81%;
+    width: 153.41%;
+    height: 284.81%;
+}
+
+.case-intro {
+    gap: 1rem;
+    justify-items: center;
+    text-align: center;
+}
+
+.case-intro h1 {
+    max-width: 20rem;
+    font-size: 2rem;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+}
+
+.case-external-link {
+    font-family: "Work Sans Project", var(--body-font), sans-serif;
+    font-style: italic;
+    font-weight: 600;
+    text-underline-offset: 0.15em;
+}
+
+.case-text-grid {
+    gap: 2rem;
+}
+
+.case-copy h2 {
+    margin-block-end: 1rem;
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.case-copy p + p,
+.case-copy li + li {
+    margin-block-start: 1.5em;
+}
+
+.case-copy strong {
+    font-weight: 600;
+}
+
+.case-copy ol {
+    margin: 1.5em 0 0;
+    padding-inline-start: 1.5em;
+}
+
+.case-style-tile {
+    display: block;
+    justify-self: center;
+    width: min(100%, 67.5rem);
+    height: auto;
+}
+
+.case-process {
+    gap: 2.5rem;
+    padding: 2rem 0.625rem;
+}
+
+.case-process .case-copy {
+    justify-self: center;
+    width: min(100%, 40rem);
+}
+
+.case-comparison {
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.case-comparison img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.case-related {
+    padding-block: 3rem;
+    border-top: var(--outline);
+}
+
+.case-related-content {
+    gap: 2.5rem;
+}
+
+.case-related h2 {
+    font-size: 1.75rem;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.2857;
+    text-align: center;
+}
+
+.case-related .project-grid {
+    width: min(100%, 53.75rem);
+}
+
+.case-related .project-card {
+    --card-radius: 1.25rem;
+}
+
+.case-related .project-copy {
+    gap: 0.25rem;
+    padding: 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.case-related .project-copy h3 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.case-related .project-card--billigstyling h3 {
+    font-weight: 400;
+}
+
+.case-desktop-break {
+    display: none;
 }
 
 /* Kontakt: tekst, formular og dialog */
@@ -986,6 +1148,16 @@ a {
 
 /* Kontakt på mellembredder og desktop */
 @media (min-width: 48rem) {
+    .case-text-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(2rem, 16.67vw, 15rem);
+    }
+
+    .case-comparison {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
     .contact-main {
         min-block-size: 0;
     }
@@ -1106,8 +1278,70 @@ a {
         font-size: 0.875rem;
     }
 
-    .project-copy h2 {
+    .project-copy :is(h2, h3) {
         font-size: 1.375rem;
+    }
+
+    .case-story {
+        --case-section-gap: 5.875rem;
+        gap: var(--case-section-gap);
+        padding-block-end: var(--case-section-gap);
+        font-size: clamp(1.125rem, 1.667vw, 1.5rem);
+    }
+
+    .case-intro {
+        line-height: 1.3333;
+    }
+
+    .case-intro h1 {
+        max-width: none;
+        font-size: 3.375rem;
+        line-height: 1.1852;
+    }
+
+    .case-copy h2 {
+        font-size: 2rem;
+        line-height: 1;
+    }
+
+    .case-process {
+        gap: var(--case-section-gap);
+        padding-inline: 0;
+    }
+
+    .case-related-content {
+        gap: 1.5rem;
+    }
+
+    .case-related h2 {
+        text-align: left;
+    }
+
+    .case-related .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .case-related .project-copy {
+        font-size: 0.875rem;
+        line-height: 1.714;
+    }
+
+    .case-related .project-copy h3 {
+        font-size: 1.375rem;
+        font-weight: 600;
+        line-height: 1.4545;
+    }
+
+    .case-related .project-card--billigstyling h3 {
+        font-weight: 600;
+    }
+
+    .case-mobile-break {
+        display: none;
+    }
+
+    .case-desktop-break {
+        display: initial;
     }
 
     .home-tools {
