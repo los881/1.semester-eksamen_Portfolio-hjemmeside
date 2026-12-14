@@ -89,7 +89,8 @@
     --body-font: "Work Sans", system-ui;
     --content-max: 81.25rem;
     --gutter: 1rem;
-    --outline: 2px solid var(--ink);
+    --outline-width: 2px;
+    --outline: var(--outline-width) solid var(--ink);
 }
 
 * {
@@ -651,6 +652,17 @@ a {
     width: min(100%, 40rem);
 }
 
+.billigstyling-player::after {
+    /* Forlæng underkanten visuelt uden at udvide sidens rulleområde. */
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    border-block-end: var(--outline);
+    border-image: linear-gradient(var(--ink), var(--ink)) 1 / auto / 0 100vmax;
+    pointer-events: none;
+}
+
 .billigstyling-video {
     display: block;
     width: 100%;
@@ -731,7 +743,18 @@ a {
     gap: 2rem;
 }
 
+.case-story.billigstyling-story {
+    --results-heading-offset: var(--case-section-gap, 2.5rem);
+    padding-block-end: 0;
+}
+
 .billigstyling-results {
+    /* Centrér kantens midte i afstanden mellem proces og resultatoverskrifter. */
+    --results-padding: calc((var(--results-heading-offset) - var(--outline-width)) / 2);
+    margin-block-start: calc(var(--results-padding) - var(--case-section-gap, 2.5rem));
+    padding-block: var(--results-padding);
+    border-block-start: var(--outline);
+    border-image: linear-gradient(var(--ink), var(--ink)) 1 / 1 0 0 / 0 100vmax;
     gap: 2.5rem;
 }
 
@@ -1516,7 +1539,6 @@ a {
         grid-template-columns: minmax(0, 640fr) minmax(0, 530fr);
         gap: 10%;
         align-items: center;
-        background: #d9ebf0;
     }
 
     .billigstyling-intro {
@@ -1538,9 +1560,8 @@ a {
         font-style: italic;
     }
 
-    .billigstyling-results {
-        padding-block: 4rem;
-        background: #d9ebf0;
+    .case-story.billigstyling-story {
+        --results-heading-offset: calc(var(--case-section-gap) + 4rem);
     }
 
     .billigstyling-related .case-related-content {
