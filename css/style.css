@@ -89,9 +89,11 @@
 }
 
 body {
+    --texture-image: url("../assets/images/texture.jpg");
+    --texture-tint: linear-gradient(#fffef280, #fffef280);
     margin: 0;
     color: var(--ink);
-    background: linear-gradient(#fffef280, #fffef280), url("../assets/images/texture.jpg") top left / 600px 400px repeat var(--cream);
+    background: var(--texture-tint), var(--texture-image) top left / 600px 400px repeat var(--cream);
     font-family: var(--body-font), sans-serif;
     font-weight: 500;
     line-height: 1.5;
@@ -821,7 +823,9 @@ a {
 /* Bredt layout */
 @media (min-width: 62rem) {
     body {
-        background-size: auto, 1500px 1000px;
+        --texture-width: 1500px;
+        --texture-height: 1000px;
+        background-size: auto, var(--texture-width) var(--texture-height);
     }
 
     .brand {
@@ -1048,5 +1052,33 @@ a {
     .footer-contact {
         /* Matcher den lodrette placering af kontaktteksten i desktopdesignet. */
         padding-bottom: 2rem;
+    }
+}
+
+/* Udton teksturens lodrette samlinger på brede skærme. */
+@media (width > 1500px) {
+    body {
+        --texture-fade: 80px;
+        position: relative;
+        isolation: isolate;
+    }
+
+    body::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0 0 0 calc(var(--texture-width) - var(--texture-fade));
+        min-height: 100vh;
+        pointer-events: none;
+        content: "";
+        /* En halv flises forskydning placerer den samme tekstur over samlingen. */
+        background: var(--texture-tint), var(--texture-image)
+            calc(var(--texture-fade) - var(--texture-width) / 2) top /
+            var(--texture-width) var(--texture-height) repeat var(--cream);
+        mask-image: repeating-linear-gradient(to right,
+            transparent,
+            #000 calc(var(--texture-fade) - 8px),
+            #000 calc(var(--texture-fade) + 8px),
+            transparent calc(var(--texture-fade) * 2),
+            transparent var(--texture-width));
     }
 }
