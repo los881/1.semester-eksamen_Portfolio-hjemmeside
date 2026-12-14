@@ -1,0 +1,705 @@
+/* Lokale skrifttyper */
+@font-face {
+    font-family: Fraunces;
+    src: url("../assets/fonts/fraunces.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Fraunces;
+    src: url("../assets/fonts/fraunces-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Work Sans";
+    src: url("../assets/fonts/work-sans-medium.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Work Sans";
+    src: url("../assets/fonts/work-sans-semibold.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Work Sans";
+    src: url("../assets/fonts/work-sans-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Work Sans";
+    src: url("../assets/fonts/work-sans-light-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 300;
+    font-display: swap;
+}
+
+/* Fælles designværdier og grundlayout */
+:root {
+    --ink: #372c27;
+    --cream: #fffef2;
+    --orange: #f2ba58;
+    --card-blue: #d9ebf099;
+    --heading-font: Fraunces, Georgia, serif;
+    --body-font: "Work Sans", system-ui, sans-serif;
+    --content-max: 81.25rem;
+    --gutter: 1rem;
+    --outline: 2px solid var(--ink);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: linear-gradient(#fffef280, #fffef280), url("../assets/images/texture.jpg") top left / 600px 400px repeat var(--cream);
+    font-family: var(--body-font);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+p,
+ul {
+    margin: 0;
+}
+
+ul {
+    padding: 0;
+}
+
+h1,
+h2,
+.brand-name,
+.site-nav,
+.button {
+    font-family: var(--heading-font);
+    font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+h1,
+h2 {
+    font-weight: 400;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--cream);
+}
+
+.skip-link {
+    position: absolute;
+    z-index: 1;
+    inset: 0.75rem auto auto 0.75rem;
+    padding: 0.5rem 1rem;
+    background: var(--cream);
+}
+
+.skip-link:not(:focus) {
+    clip-path: inset(50%);
+}
+
+.content-width {
+    width: min(var(--content-max), 100% - 2 * var(--gutter));
+    margin-inline: auto;
+}
+
+/* Sidehoved og vandret navigation */
+.brand {
+    display: grid;
+    justify-items: center;
+    padding: 0.75rem 1rem;
+    color: #000;
+    text-align: center;
+    letter-spacing: -0.06rem;
+    line-height: 1.625rem;
+}
+
+.brand-logo {
+    --image-top: -28.23%;
+    --image-left: -42.97%;
+    --image-width: 183.67%;
+    --image-height: 174.77%;
+    position: relative;
+    width: 4.375rem;
+    aspect-ratio: 10 / 9;
+    margin-bottom: 0.25rem;
+    overflow: hidden;
+}
+
+/* Billederne er placeret relativt til deres rammer for at bevare Figma-beskæringen. */
+.brand-logo img,
+.project-image img {
+    position: absolute;
+    inset: var(--image-top) auto auto var(--image-left);
+    width: var(--image-width);
+    height: var(--image-height);
+}
+
+.brand-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.brand-tagline {
+    font-style: italic;
+    font-weight: 400;
+}
+
+.site-nav {
+    overflow-x: auto;
+    border: var(--outline);
+    scrollbar-width: none;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.04em;
+}
+
+.site-nav ul {
+    display: flex;
+    gap: 0.5rem;
+    min-width: max-content;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 0.125rem 1rem;
+}
+
+.site-nav li {
+    flex: 1 1 0;
+    list-style: none;
+}
+
+.site-nav a,
+.footer-nav a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
+
+.site-nav a {
+    padding: 0.9375rem 0.625rem;
+    white-space: nowrap;
+}
+
+.site-nav a:focus-visible {
+    outline-offset: -5px;
+    box-shadow: none;
+}
+
+/* Forside: overskrift og nøgleord */
+.home-intro {
+    padding-top: 2.6875rem;
+}
+
+.home-intro h1 {
+    max-width: 17rem;
+    margin-inline: auto;
+    padding-inline: 0.5rem;
+    font-size: 1.75rem;
+    line-height: 1.2857;
+    letter-spacing: -0.04em;
+    text-align: center;
+}
+
+.keyword-marquee {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    margin-top: 1.375rem;
+}
+
+.keyword-marquee:has(.keyword-toggle:not([hidden])) {
+    margin-top: 0.25rem;
+}
+
+.keyword-toggle {
+    justify-self: end;
+    min-height: 1.75rem;
+    margin-inline-end: max(var(--gutter), (100% - var(--content-max)) / 2);
+    padding: 0.125rem 0.625rem;
+    border: 1px solid currentColor;
+    border-radius: 0.875rem;
+    background: var(--cream);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+}
+
+.keywords {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.625rem;
+    width: min(100% - 2rem, 90rem);
+    margin-inline: auto;
+    list-style: none;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.3;
+    letter-spacing: -0.04em;
+}
+
+.keywords li + li::before {
+    /* En dekorativ prik adskiller ordene uden ekstra oplæsning. */
+    content: "";
+    display: inline-block;
+    width: 0.2em;
+    height: 0.2em;
+    margin-inline-end: 0.625rem;
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: 0.2em;
+}
+
+.keyword-strip.is-animated {
+    overflow: clip;
+}
+
+.keyword-strip:focus-visible {
+    outline-offset: -3px;
+    box-shadow: none;
+}
+
+.keyword-strip.is-animated .keyword-track {
+    display: flex;
+    width: max-content;
+    min-width: 200%;
+    animation: keyword-scroll 26s linear infinite;
+}
+
+.keyword-strip.is-animated .keywords {
+    flex: 1 0 auto;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    width: auto;
+    padding-inline: 0.625rem;
+    white-space: nowrap;
+}
+
+.keyword-strip:not(.is-animated) .keywords[aria-hidden="true"] {
+    display: none;
+}
+
+.keyword-strip:focus-within .keyword-track {
+    animation-play-state: paused;
+}
+
+@media (hover: hover) {
+    .keyword-strip:hover .keyword-track {
+        animation-play-state: paused;
+    }
+
+    .keyword-toggle:hover {
+        background-color: var(--orange);
+    }
+}
+
+@keyframes keyword-scroll {
+    to {
+        /* Sporet har to identiske lister. Halvdelen er præcis én gentagelse. */
+        transform: translateX(-50%);
+    }
+}
+
+/* Forside: projektkort og portfoliolink */
+.home-projects {
+    display: grid;
+    gap: 4.25rem;
+    margin-top: 2.625rem;
+}
+
+.project-grid {
+    display: grid;
+    align-items: stretch;
+    gap: 1.5rem;
+}
+
+.project-card {
+    min-width: 0;
+    --card-radius: 1.065rem;
+}
+
+.project-card a {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    border-radius: var(--card-radius);
+    overflow: clip;
+    text-decoration: none;
+}
+
+.project-card--billigstyling a {
+    background-color: #fff;
+}
+
+.project-image {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+}
+
+.project-image--halloween {
+    --image-width: 154.15%;
+    --image-height: 196.17%;
+    --image-left: -27.01%;
+    --image-top: -48%;
+}
+
+.project-image--billigstyling {
+    --image-width: 235.74%;
+    --image-height: 300%;
+    --image-left: -67.8%;
+    --image-top: -111.3%;
+}
+
+.project-image--gogreeny {
+    --image-width: 119.44%;
+    --image-height: 152%;
+    --image-left: -9.64%;
+    --image-top: -25.89%;
+}
+
+.project-copy {
+    flex: 1;
+    display: grid;
+    align-content: start;
+    gap: 0.215rem;
+    padding: 0.85rem;
+    background: var(--card-blue);
+    font-size: 0.75rem;
+    line-height: 1.714;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+}
+
+.project-copy h2 {
+    font-size: 1.172rem;
+    font-weight: 600;
+    /* En større optisk størrelse matcher Figma-overskrifternes bredde. */
+    font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 42;
+    line-height: 1.4545;
+}
+
+.mobile-title-space {
+    white-space: pre-wrap;
+}
+
+.button {
+    display: grid;
+    place-items: center;
+    min-height: 3.0625rem;
+    padding: 0.375rem 1rem;
+    border: var(--outline);
+    border-radius: 1.25rem;
+    background: var(--orange);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Forside: værktøjer */
+.home-tools {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 3rem 2rem;
+    color: #000;
+    text-align: center;
+}
+
+.home-tools h2 {
+    font-size: 1.375rem;
+    line-height: 1.364;
+}
+
+.tool-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.625rem;
+    list-style: none;
+}
+
+.tool-list li {
+    padding: 0.625rem 1.25rem;
+}
+
+/* Fælles sidefod */
+.site-footer {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 2rem;
+    border-top: var(--outline);
+    text-align: center;
+}
+
+.footer-columns {
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.footer-nav ul,
+.social-links {
+    list-style: none;
+}
+
+.footer-nav ul {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.footer-nav a {
+    padding-inline: 0.625rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 2.5rem;
+    letter-spacing: -0.04em;
+}
+
+.footer-contact {
+    font-size: 1.25rem;
+    font-style: normal;
+    line-height: 1.6;
+}
+
+.footer-contact a {
+    display: block;
+    overflow-wrap: anywhere;
+    text-underline-offset: 0.15em;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.social-links a {
+    display: grid;
+    place-items: center;
+    width: 2.125rem;
+    height: 2.125rem;
+}
+
+.social-links img {
+    width: 100%;
+    height: auto;
+}
+
+.copyright {
+    font-size: 0.875rem;
+    line-height: 2rem;
+}
+
+@media (max-width: 22rem) {
+    .site-nav ul {
+        padding-inline: 0.5rem;
+    }
+
+    .site-nav a {
+        padding-inline: 0.5rem;
+    }
+}
+
+/* Interaktioner fra prototypen */
+@media (hover: hover) {
+    .site-nav a:hover,
+    .footer-nav a:hover,
+    .button:hover {
+        font-style: italic;
+    }
+
+    .button:hover {
+        background-color: var(--cream);
+    }
+
+    .project-card a:hover {
+        box-shadow: -4px 4px 2px #0004;
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-card a {
+        transition: transform 250ms ease-out, box-shadow 250ms ease-out;
+    }
+
+    .project-card a:hover {
+        transform: scale(1.0333);
+    }
+
+    .button {
+        transition: background-color 100ms ease-out;
+    }
+}
+
+/* Mellembredder: kortene vokser sammen med pladsen */
+@media (min-width: 40rem) {
+    :root {
+        --gutter: min(4.86vw, 4.375rem);
+    }
+
+    .home-intro h1 {
+        max-width: 50rem;
+        font-size: clamp(1.75rem, 4.8vw, 3.375rem);
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-projects .button {
+        justify-self: center;
+        min-width: 12.5rem;
+    }
+
+    .mobile-title-space {
+        display: none;
+    }
+
+    .footer-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .footer-nav {
+        justify-self: start;
+    }
+
+    .footer-nav a {
+        text-align: left;
+    }
+
+    .social-links {
+        justify-self: end;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 0;
+    }
+}
+
+/* Bredt layout */
+@media (min-width: 62rem) {
+    body {
+        background-size: auto, 1500px 1000px;
+    }
+
+    .brand {
+        padding-block: 1.5rem;
+        font-size: 1.75rem;
+        line-height: 2.5rem;
+    }
+
+    .brand-logo {
+        width: 6.25rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .brand-name,
+    .site-nav {
+        font-size: 1.75rem;
+    }
+
+    .site-nav ul {
+        gap: 2rem;
+        padding: 0;
+    }
+
+    .site-nav a {
+        padding: 0.59375rem 0.625rem;
+    }
+
+    .home-intro {
+        padding-top: 6.6875rem;
+    }
+
+    .home-intro h1 {
+        max-width: 57rem;
+        line-height: 1.1852;
+    }
+
+    .keyword-marquee {
+        margin-top: 2.0625rem;
+    }
+
+    .keywords {
+        font-size: 1.25rem;
+    }
+
+    .home-projects {
+        gap: 3.8125rem;
+        margin-top: 7.6875rem;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .project-card {
+        --card-radius: 1.25rem;
+    }
+
+    .project-copy {
+        gap: 0.25rem;
+        padding: 1rem;
+        font-size: 0.875rem;
+    }
+
+    .project-copy h2 {
+        font-size: 1.375rem;
+    }
+
+    .home-tools {
+        padding-block: 8.6875rem 2.5rem;
+    }
+
+    .home-tools h2 {
+        font-size: 2rem;
+        line-height: 1.125;
+    }
+
+    .tool-list {
+        gap: 1rem;
+        font-size: 1.5rem;
+        line-height: 1.667;
+    }
+
+    .tool-list li {
+        padding-inline: clamp(0.625rem, 1.25vw, 1.125rem);
+    }
+
+    .site-footer {
+        padding-block: 2.5rem;
+    }
+
+    .footer-contact {
+        /* Matcher den lodrette placering af kontaktteksten i desktopdesignet. */
+        padding-bottom: 2rem;
+    }
+}

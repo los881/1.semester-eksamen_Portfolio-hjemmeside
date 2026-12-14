@@ -1,7 +1,19 @@
 # Portfolio for en multimediedesigner
 
 Vis projekter og kompetencer, og gør det nemt for arbejdsgivere at tage kontakt.
-Det er et studieprojekt. Skriv enkel, læsbar kode, som den studerende selv kan forklare, vedligeholde og forsvare.
+# Portfolio for en multimediedesigner
+
+Vis projekter og kompetencer, og gør det nemt for arbejdsgivere at tage kontakt.
+
+Hjemmesiden er både et eksamensprojekt og et professionelt portfolio, der skal være egnet til reel offentliggørelse og anvendelse.
+
+Udvikl hjemmesiden efter professionelle standarder for frontendudvikling, UX/UI, responsivitet, tilgængelighed, performance og kodekvalitet inden for projektets tekniske rammer.
+
+Anvend moderne og hensigtsmæssige webteknikker. Vælg den enkleste robuste løsning, der opfylder projektets kvalitetskrav, uden unødvendig kompleksitet eller overengineering.
+
+Sænk ikke den tekniske eller visuelle kvalitet på grund af den studerendes uddannelsesniveau.
+
+Skriv læsbar, struktureret og vedligeholdelsesvenlig kode. Forklar tekniske valg på et niveau, hvor den studerende selv kan forstå, vedligeholde, præsentere og forsvare løsningen ved eksamen.
 
 ## Én side ad gangen
 

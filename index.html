@@ -1,10 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Louise Muchardt Schultz’ portfolio med projekter inden for digitalt design, video og webudvikling.">
+    <title>Louise Muchardt Schultz | Digitalt design</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/keywords.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Spring til indhold</a>
 
+    <header class="site-header">
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="assets/images/logo.png" width="1372" height="1164" alt="">
+            </div>
+            <p class="brand-name" aria-current="page">Louise Muchardt Schultz</p>
+            <p class="brand-tagline">Digitalt design</p>
+        </div>
+        <nav class="site-nav" aria-label="Hovednavigation">
+            <ul>
+                <li><a href="om-mig.html">Om mig</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <div class="home-intro">
+            <h1>Digitalt design med brugeren i centrum</h1>
+            <div class="keyword-marquee">
+                <button class="keyword-toggle" type="button" aria-controls="keyword-strip" hidden>
+                    Start animation
+                </button>
+                <div class="keyword-strip" id="keyword-strip" role="group" aria-label="Nøgleord">
+                    <div class="keyword-track">
+                        <ul class="keywords" role="list">
+                            <li>Digitalt design</li>
+                            <li>Visuel kommunikation</li>
+                            <li>UX design</li>
+                            <li>Animation</li>
+                            <li>Kulturformidling</li>
+                            <li>Kode</li>
+                            <li>UI design</li>
+                            <li>AI</li>
+                            <li>Storytelling</li>
+                            <li>User-centret-design</li>
+                            <li>UI design</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-projects content-width">
+            <div class="project-grid">
+                <article class="project-card">
+                    <a href="projekt-halloween.html" aria-labelledby="halloween-title">
+                        <div class="project-image project-image--halloween">
+                            <img src="assets/images/halloween.jpg" width="1372" height="1164"
+                                 alt="Forsiden til Halloween i Kulturhuset med et skelet og information om arrangementet.">
+                        </div>
+                        <div class="project-copy">
+                            <h2 id="halloween-title">Hjemmeside designet til rødfarveblinde</h2>
+                            <p>Opgaven var at finde på et Halloweenarrangement og lave en hjemmeside målrettet rødfarveblinde.
+                                <br>Jeg designede i Figma samt kodede i Codex (PHPStorm).</p>
+                        </div>
+                    </a>
+                </article>
+                <article class="project-card project-card--billigstyling">
+                    <a href="projekt-billigstyling.html" aria-labelledby="billigstyling-title">
+                        <div class="project-image project-image--billigstyling">
+                            <img src="assets/images/billigstyling.jpg" width="1372" height="1164"
+                                 alt="Stillbillede fra BilligStylings video med tre modelbiler.">
+                        </div>
+                        <div class="project-copy">
+                            <h2 id="billigstyling-title">Content <span class="mobile-title-space"> </span>video til Facebook</h2>
+                            <p>Video til virksomheden BilligStyling, som benytter humor i deres markedsføring og salg af dele til biler.
+                                <br>Videoen skulle udbrede kendskabet til virksomheden.</p>
+                        </div>
+                    </a>
+                </article>
+                <article class="project-card">
+                    <a href="projekt-gogreeny.html" aria-labelledby="gogreeny-title">
+                        <div class="project-image project-image--gogreeny">
+                            <img src="assets/images/gogreeny.jpg" width="1372" height="1164" loading="lazy"
+                                 alt="GoGreenys hjemmeside med velkomsttekst og fire fotos omkring logoet.">
+                        </div>
+                        <div class="project-copy">
+                            <h2 id="gogreeny-title">Design og koncept til fast målgruppe</h2>
+                            <p>Opgaven var at opfinde et koncept og lave et design i Figma. Konceptet og Figmadesignet skulle være målrettet en persona og målgruppe, der var givet på forhånd.</p>
+                        </div>
+                    </a>
+                </article>
+            </div>
+            <a class="button" href="portfolio.html">Se portfolio</a>
+        </div>
+
+        <section class="home-tools content-width">
+            <h2>Programmer jeg arbejder i</h2>
+            <ul class="tool-list" role="list">
+                <li>Figma</li>
+                <li>Photoshop</li>
+                <li>Capcut</li>
+                <li>PhpStorm</li>
+                <li>Github</li>
+                <li>HTML &amp; CSS</li>
+                <li>After Effects</li>
+                <li>Codex / AI</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-columns content-width">
+            <nav class="footer-nav" aria-label="Navigation i sidefoden">
+                <ul>
+                    <li><a href="om-mig.html">Om mig</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </nav>
+            <address class="footer-contact">
+                Kontakt mig på
+                <a href="mailto:muchardt@hotmail.com">muchardt@hotmail.com</a>
+            </address>
+            <ul class="social-links" role="list">
+                <li>
+                    <a href="https://www.youtube.com/@louisemuchardt" target="_blank" rel="noopener">
+                        <img src="assets/images/youtube.png" width="60" height="60" alt="YouTube (åbner i en ny fane)" loading="lazy">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/louise-muchardt-schultz-a0b0285/" target="_blank" rel="noopener">
+                        <img src="assets/images/linkedin.png" width="60" height="60" alt="LinkedIn (åbner i en ny fane)" loading="lazy">
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <small class="copyright">© Louise Muchardt Schultz</small>
+    </footer>
 </body>
 </html>
