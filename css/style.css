@@ -638,6 +638,104 @@ a {
     display: none;
 }
 
+/* BilligStyling: video, projektdokumentation og kortrækkefølge */
+.billigstyling-hero {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.billigstyling-video {
+    display: block;
+    justify-self: center;
+    width: min(100%, 40rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: var(--outline);
+    background: var(--ink);
+}
+
+.billigstyling-intro h1 {
+    max-width: none;
+    font-size: 1.875rem;
+    line-height: 1.3333;
+}
+
+.billigstyling-text-grid {
+    gap: 2rem;
+}
+
+.billigstyling-results {
+    gap: 2.5rem;
+}
+
+.billigstyling-persona,
+.billigstyling-shot-list img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--outline);
+}
+
+.billigstyling-persona {
+    margin-block-start: 2.5rem;
+}
+
+.billigstyling-shot-list {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 67.5rem);
+}
+
+.billigstyling-shot-list h2 {
+    margin-block-end: 1rem;
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.billigstyling-shot-list img {
+    /* Beskær billedets egen overskrift, så tabellen vises under HTML-overskriften. */
+    aspect-ratio: 647 / 490;
+    object-fit: cover;
+    object-position: center bottom;
+}
+
+.billigstyling-shot-list-text {
+    /* Skudlistens tabel er tilgængelig for skærmlæsere ved siden af Figma-billedet. */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+
+.billigstyling-process {
+    padding: 0;
+}
+
+.billigstyling-process em {
+    font-style: normal;
+}
+
+.billigstyling-related .billigstyling-related-desktop {
+    display: none;
+}
+
+.billigstyling-related .case-related-content {
+    gap: 1rem;
+}
+
+.billigstyling-related h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    text-align: left;
+}
+
+.billigstyling-related .billigstyling-related-mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+}
+
 /* Kontakt: tekst, formular og dialog */
 .contact-main {
     display: grid;
@@ -1148,6 +1246,10 @@ a {
 
 /* Kontakt på mellembredder og desktop */
 @media (min-width: 48rem) {
+    .billigstyling-related .billigstyling-related-mobile {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .case-text-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: clamp(2rem, 16.67vw, 15rem);
@@ -1342,6 +1444,54 @@ a {
 
     .case-desktop-break {
         display: initial;
+    }
+
+    .billigstyling-hero {
+        grid-template-columns: minmax(0, 640fr) minmax(0, 530fr);
+        gap: 10%;
+        align-items: center;
+        background: #d9ebf0;
+    }
+
+    .billigstyling-intro {
+        justify-items: start;
+        text-align: left;
+    }
+
+    .billigstyling-intro h1,
+    .billigstyling-shot-list h2 {
+        font-size: clamp(2rem, 3.333vw, 3rem);
+        line-height: 1.3333;
+    }
+
+    .billigstyling-shot-list h2 {
+        margin-block-end: 0.5rem;
+    }
+
+    .billigstyling-process em {
+        font-style: italic;
+    }
+
+    .billigstyling-results {
+        padding-block: 4rem;
+        background: #d9ebf0;
+    }
+
+    .billigstyling-related .case-related-content {
+        gap: 1.5rem;
+    }
+
+    .billigstyling-related h2 {
+        font-size: 1.75rem;
+        line-height: 1.2857;
+    }
+
+    .billigstyling-related .billigstyling-related-desktop {
+        display: grid;
+    }
+
+    .billigstyling-related .billigstyling-related-mobile {
+        display: none;
     }
 
     .home-tools {
