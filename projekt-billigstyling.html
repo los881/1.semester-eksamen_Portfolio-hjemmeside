@@ -6,6 +6,7 @@
     <meta name="description" content="Se Louise Muchardt Schultz’ contentvideo til BilligStyling, og læs om arbejdet med målgruppe, manuskript, optagelser, klip og lyd.">
     <title>BilligStyling – Contentvideo til Facebook | Louise Muchardt Schultz</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/billigstyling-video.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Spring til indhold</a>
@@ -32,11 +33,16 @@
     <main id="main-content" tabindex="-1">
         <div class="case-story content-width">
             <div class="billigstyling-hero">
-                <video class="billigstyling-video" controls playsinline preload="none" width="640" height="640"
-                       poster="assets/images/billigstyling-poster.jpg" aria-label="BilligStylings contentvideo">
-                    <source src="assets/video/billigstyling.mp4" type="video/mp4">
-                    <a href="assets/video/billigstyling.mp4">Hent BilligStylings video (MP4)</a>
-                </video>
+                <div class="billigstyling-player">
+                    <video class="billigstyling-video" controls playsinline preload="none" width="640" height="640"
+                           poster="assets/images/billigstyling-poster.jpg" aria-label="BilligStylings contentvideo">
+                        <source src="assets/video/billigstyling.mp4" type="video/mp4">
+                        <a href="assets/video/billigstyling.mp4">Hent BilligStylings video (MP4)</a>
+                    </video>
+                    <button class="billigstyling-video-toggle" type="button" aria-label="Afspil video" hidden>
+                        <span class="billigstyling-video-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
                 <div class="case-intro billigstyling-intro">
                     <h1>Contentvideo til Facebook</h1>
                     <p>Mine roller:<br>Idé • Tekstforfatter • Optagelse • Klip • Lyd</p>

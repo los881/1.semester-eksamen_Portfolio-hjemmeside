@@ -644,15 +644,81 @@ a {
     gap: 2.5rem;
 }
 
-.billigstyling-video {
-    display: block;
+.billigstyling-player {
+    --video-controls-space: 60px;
+    position: relative;
     justify-self: center;
     width: min(100%, 40rem);
+}
+
+.billigstyling-video {
+    display: block;
+    width: 100%;
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;
     border: var(--outline);
     background: var(--ink);
+}
+
+.billigstyling-video-toggle {
+    /* Det nederste felt til browserens kontrolbjælke holdes frit. */
+    position: absolute;
+    inset: 0 0 var(--video-controls-space);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+
+.billigstyling-video-icon {
+    position: absolute;
+    inset-block-start: calc(50% + var(--video-controls-space) / 2);
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: clamp(3rem, 18%, 5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgb(25 20 18 / 80%);
+}
+
+.billigstyling-video-icon::before {
+    content: "";
+    margin-inline-start: 0.25rem;
+    border-block: 0.57rem solid transparent;
+    border-inline-start: 0.9rem solid currentColor;
+}
+
+.billigstyling-player[data-playing] .billigstyling-video-icon::before {
+    width: 0.95rem;
+    height: 1.15rem;
+    margin: 0;
+    border: 0;
+    border-inline: 0.25rem solid currentColor;
+}
+
+.billigstyling-player[data-playing]:not([data-show-pause]) .billigstyling-video-toggle:not(:focus-visible) .billigstyling-video-icon {
+    opacity: 0;
+}
+
+.billigstyling-video-toggle:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.billigstyling-video-toggle:focus-visible .billigstyling-video-icon {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 7px var(--ink);
+}
+
+@media (hover: hover) {
+    .billigstyling-video-toggle:hover .billigstyling-video-icon {
+        background: rgb(25 20 18 / 94%);
+    }
 }
 
 .billigstyling-intro h1 {
