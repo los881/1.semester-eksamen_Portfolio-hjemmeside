@@ -476,7 +476,7 @@ a {
     text-align: center;
 }
 
-/* Kontakt: tekst, demoformular og dialog */
+/* Kontakt: tekst, formular og dialog */
 .contact-main {
     display: grid;
     align-content: start;
@@ -523,13 +523,17 @@ a {
     text-underline-offset: 0.15em;
 }
 
-.contact-demo-note {
-    font-size: 1rem;
-    line-height: 1.5;
-}
-
 .contact-form {
     gap: 1.25rem;
+}
+
+.contact-submit {
+    display: grid;
+}
+
+.contact-status:not(:empty) {
+    margin-top: 0.75rem;
+    overflow-wrap: anywhere;
 }
 
 .contact-field {
