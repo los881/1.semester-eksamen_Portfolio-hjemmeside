@@ -25,6 +25,14 @@
 
 @font-face {
     font-family: "Work Sans";
+    src: url("../assets/fonts/work-sans-regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Work Sans";
     src: url("../assets/fonts/work-sans-medium.woff2") format("woff2");
     font-style: normal;
     font-weight: 500;
@@ -36,6 +44,14 @@
     src: url("../assets/fonts/work-sans-semibold.woff2") format("woff2");
     font-style: normal;
     font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Work Sans";
+    src: url("../assets/fonts/work-sans-bold.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
     font-display: swap;
 }
 
@@ -175,6 +191,12 @@ a {
     font-weight: 400;
 }
 
+.brand-link {
+    display: grid;
+    justify-items: center;
+    text-decoration: none;
+}
+
 .site-nav {
     overflow-x: auto;
     border: var(--outline);
@@ -199,16 +221,22 @@ a {
     list-style: none;
 }
 
-.site-nav a,
-.footer-nav a {
+.site-nav :is(a, .current-page),
+.footer-nav :is(a, .current-page) {
     display: block;
     text-align: center;
     text-decoration: none;
 }
 
-.site-nav a {
+.site-nav :is(a, .current-page) {
     padding: 0.9375rem 0.625rem;
     white-space: nowrap;
+}
+
+.site-nav .current-page,
+.footer-nav .current-page {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
 .site-nav a:focus-visible {
@@ -432,16 +460,21 @@ a {
     text-decoration: none;
 }
 
-/* Forside: værktøjer */
-.home-tools {
+/* Programmer på forsiden og Om mig */
+.home-tools,
+.about-tools {
     display: grid;
     gap: 1.5rem;
-    padding-block: 3rem 2rem;
     color: #000;
     text-align: center;
 }
 
-.home-tools h2 {
+.home-tools {
+    padding-block: 3rem 2rem;
+}
+
+.home-tools h2,
+.about-tools h2 {
     font-size: 1.375rem;
     line-height: 1.364;
 }
@@ -456,6 +489,175 @@ a {
 
 .tool-list li {
     padding: 0.625rem 1.25rem;
+}
+
+/* Om mig: overskrift og billedkort */
+.about-main {
+    display: grid;
+    gap: 2.5rem;
+    padding-block-start: 2.5rem;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.about-main h1 {
+    padding-block: 1rem;
+    font-size: 2rem;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+    text-align: center;
+}
+
+.interest-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.interest-card {
+    min-width: 0;
+    min-height: 30rem;
+    padding: 0.125rem 0.125rem 0.25rem;
+    background-color: var(--ink);
+    color: var(--cream);
+    font-size: 1.125rem;
+    line-height: 1.3333;
+    letter-spacing: -0.0533rem;
+}
+
+.interest-card h2 {
+    margin-block: 0.625rem 0.5rem;
+    font-family: var(--body-font), sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+}
+
+.interest-card--sculpture {
+    padding-block-end: 0.125rem;
+}
+
+.interest-card--sculpture h2 {
+    margin-block-end: 2.75rem;
+    letter-spacing: -0.0533em;
+}
+
+.interest-card--animator {
+    padding: 0.5625rem;
+}
+
+.interest-image {
+    display: block;
+    height: auto;
+    margin-inline: auto;
+}
+
+.interest-image--sculpture {
+    width: 100%;
+    aspect-ratio: 310 / 280;
+    object-fit: contain;
+}
+
+.interest-image--books {
+    width: min(100%, 17.5rem);
+    aspect-ratio: 280 / 277;
+    object-fit: cover;
+    object-position: 45% center;
+}
+
+.interest-image--family {
+    width: min(100%, 19.125rem);
+    aspect-ratio: 306 / 276;
+    object-fit: cover;
+}
+
+.interest-image--croquis {
+    position: relative;
+    width: min(100%, 17.625rem);
+    aspect-ratio: 282 / 271;
+    overflow: hidden;
+    border: 2px solid var(--cream);
+}
+
+.interest-image--croquis img {
+    /* Figma viser udsnittet midt i den brede tegning. */
+    position: absolute;
+    top: 16.97%;
+    left: -31.39%;
+    width: 163.57%;
+    height: 79.39%;
+}
+
+/* Om mig: uddannelse, portræt og profiltekst */
+.about-education {
+    padding-inline: 0.125rem;
+    background-color: #d9ebf0;
+    color: #000;
+    line-height: 1.5;
+}
+
+.about-education h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    line-height: 1.3333;
+}
+
+.about-education ul {
+    padding-inline-start: 1.5rem;
+}
+
+.education-example {
+    display: block;
+    margin-inline-start: -1.5rem;
+}
+
+.education-example a {
+    font-weight: 500;
+    text-underline-offset: 0.15em;
+}
+
+.about-profile {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.about-portrait {
+    display: block;
+    width: 100%;
+    max-width: 33.125rem;
+    height: auto;
+    aspect-ratio: 358 / 440;
+    justify-self: center;
+    border: var(--outline);
+    object-fit: cover;
+}
+
+.about-answers {
+    display: grid;
+    align-content: start;
+    gap: 1.75rem;
+    line-height: 1.5;
+    letter-spacing: -0.04em;
+}
+
+.about-answers h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.375rem;
+    line-height: 1.2727;
+}
+
+.about-tools {
+    gap: 1.25rem;
+    padding-block: 2.5rem;
+    font-weight: 500;
+}
+
+.about-tools .tool-list {
+    gap: 1rem;
+    padding: 0.625rem;
+}
+
+.about-tools .tool-list li {
+    padding-inline: 0.625rem;
 }
 
 /* Fælles sidefod */
@@ -484,7 +686,7 @@ a {
     gap: 0.5rem;
 }
 
-.footer-nav a {
+.footer-nav :is(a, .current-page) {
     padding-inline: 0.625rem;
     font-size: 1.25rem;
     font-weight: 600;
@@ -532,7 +734,7 @@ a {
         padding-inline: 0.5rem;
     }
 
-    .site-nav a {
+    .site-nav :is(a, .current-page) {
         padding-inline: 0.5rem;
     }
 }
@@ -583,6 +785,10 @@ a {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .interest-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .home-projects .button {
         justify-self: center;
         min-width: 12.5rem;
@@ -600,7 +806,7 @@ a {
         justify-self: start;
     }
 
-    .footer-nav a {
+    .footer-nav :is(a, .current-page) {
         text-align: left;
     }
 
@@ -639,7 +845,7 @@ a {
         padding: 0;
     }
 
-    .site-nav a {
+    .site-nav :is(a, .current-page) {
         padding: 0.59375rem 0.625rem;
     }
 
@@ -688,7 +894,8 @@ a {
         padding-block: 8.6875rem 2.5rem;
     }
 
-    .home-tools h2 {
+    .home-tools h2,
+    .about-tools h2 {
         font-size: 2rem;
         line-height: 1.125;
     }
@@ -700,6 +907,85 @@ a {
     }
 
     .tool-list li {
+        padding-inline: clamp(0.625rem, 1.25vw, 1.125rem);
+    }
+
+    .about-main {
+        gap: 4rem;
+        padding-block-start: 3rem;
+    }
+
+    .about-main h1 {
+        padding-block: 2.5rem;
+        font-size: 3.375rem;
+        line-height: 1.1852;
+    }
+
+    .interest-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .about-education {
+        font-size: 1.125rem;
+        line-height: 1.7778;
+    }
+
+    .about-education h2 {
+        font-size: 2rem;
+        line-height: 1.25;
+    }
+
+    .about-education ul {
+        padding-inline-start: 1.6875rem;
+    }
+
+    .education-example {
+        display: inline;
+        margin-inline-start: 0;
+    }
+
+    .education-mobile-hyphen {
+        display: none;
+    }
+
+    .about-profile {
+        /* Portrættet står først på mobil. Tekstkolonnen har ingen interaktive elementer. */
+        grid-template-columns: repeat(2, minmax(0, 33.125rem));
+        justify-content: space-between;
+        align-items: start;
+        column-gap: 3.75rem;
+    }
+
+    .about-portrait {
+        grid-area: 1 / 2;
+        aspect-ratio: 530 / 680;
+    }
+
+    .about-answers {
+        grid-area: 1 / 1;
+        font-size: 1.125rem;
+        line-height: 1.3333;
+    }
+
+    .about-answers h2 {
+        font-size: 1.5rem;
+        line-height: 1.25;
+    }
+
+    .about-tools {
+        gap: 1.5rem;
+    }
+
+    .about-tools h2 {
+        line-height: 1.25;
+    }
+
+    .about-tools .tool-list {
+        padding: 0;
+    }
+
+    .about-tools .tool-list li {
         padding-inline: clamp(0.625rem, 1.25vw, 1.125rem);
     }
 
