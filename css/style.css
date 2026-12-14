@@ -61,8 +61,8 @@
     --cream: #fffef2;
     --orange: #f2ba58;
     --card-blue: #d9ebf099;
-    --heading-font: Fraunces, Georgia, serif;
-    --body-font: "Work Sans", system-ui, sans-serif;
+    --heading-font: Fraunces, Georgia;
+    --body-font: "Work Sans", system-ui;
     --content-max: 81.25rem;
     --gutter: 1rem;
     --outline: 2px solid var(--ink);
@@ -76,7 +76,7 @@ body {
     margin: 0;
     color: var(--ink);
     background: linear-gradient(#fffef280, #fffef280), url("../assets/images/texture.jpg") top left / 600px 400px repeat var(--cream);
-    font-family: var(--body-font);
+    font-family: var(--body-font), sans-serif;
     font-weight: 500;
     line-height: 1.5;
 }
@@ -97,7 +97,7 @@ h2,
 .brand-name,
 .site-nav,
 .button {
-    font-family: var(--heading-font);
+    font-family: var(--heading-font), serif;
     font-variation-settings: "SOFT" 0, "WONK" 1;
 }
 
