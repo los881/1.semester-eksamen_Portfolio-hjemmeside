@@ -81,8 +81,8 @@
 
 /* Fælles designværdier og grundlayout */
 :root {
-    --ink: #372c27;
-    --cream: #fffef2;
+    --ink: #372C27;
+    --cream: #FFFEF2;
     --orange: #f2ba58;
     --card-blue: #d9ebf099;
     --heading-font: Fraunces, Georgia;
@@ -165,7 +165,7 @@ a {
     display: grid;
     justify-items: center;
     padding: 0.75rem 1rem;
-    color: #000;
+    color: var(--ink);
     text-align: center;
     letter-spacing: -0.06rem;
     line-height: 1.625rem;
@@ -1115,7 +1115,7 @@ a {
 .about-tools {
     display: grid;
     gap: 1.5rem;
-    color: #000;
+    color: var(--ink);
     text-align: center;
 }
 
@@ -1241,7 +1241,7 @@ a {
 .about-education {
     padding-inline: 0.125rem;
     background-color: #d9ebf0;
-    color: #000;
+    color: var(--ink);
     line-height: 1.5;
 }
 
