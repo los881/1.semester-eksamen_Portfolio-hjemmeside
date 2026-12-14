@@ -926,6 +926,58 @@ a {
         gap: 1.25rem;
     }
 
+    .interest-card--animator {
+        padding: 0.125rem 0.125rem 0.25rem;
+    }
+
+    .interest-card--animator :is(h2, p) {
+        margin-inline: 0.4375rem;
+    }
+
+    .interest-media {
+        /* Samme plads til billederne giver alle korttitler samme startlinje. */
+        aspect-ratio: 1;
+        max-height: 17.625rem;
+        margin-inline: auto;
+        padding-top: min(0.4375rem, 3%);
+    }
+
+    .interest-media:has(> :is(.interest-image--books, .interest-image--croquis)) {
+        container-type: inline-size;
+        /* Samme synlige billedhøjde som Familieliv (306 × 276). */
+        --interest-aligned-height: calc(min(100cqi, 19.125rem) * 276 / 306);
+    }
+
+    .interest-media:has(> .interest-image--croquis) {
+        overflow: clip;
+    }
+
+    .interest-image--books {
+        width: min(100%, 17.625rem);
+        aspect-ratio: 282 / 271;
+    }
+
+    .interest-image--books,
+    .interest-image--croquis {
+        clip-path: inset(0 0 max(0px, 100% - var(--interest-aligned-height)) 0);
+    }
+
+    .interest-image--croquis {
+        /* Den gennemsigtige kant bevarer motivets oprindelige mål og placering. */
+        border-color: transparent;
+        overflow: visible;
+    }
+
+    .interest-image--croquis::after {
+        position: absolute;
+        inset: -2px -2px auto;
+        box-sizing: border-box;
+        height: min(100% + 4px, var(--interest-aligned-height));
+        border: 2px solid var(--cream);
+        pointer-events: none;
+        content: "";
+    }
+
     .about-education {
         font-size: 1.125rem;
         line-height: 1.7778;
