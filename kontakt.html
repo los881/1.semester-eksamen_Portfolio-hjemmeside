@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Kontakt Louise Muchardt Schultz om praktik, studiejob eller samarbejde inden for digitalt design, animation og formidling.">
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+    <title>Kontakt | Louise Muchardt Schultz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/contact-demo.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Spring til indhold</a>
+
+    <header class="site-header">
+        <div class="brand">
+            <a class="brand-link" href="index.html" aria-label="Louise Muchardt Schultz – forsiden">
+                <div class="brand-logo">
+                    <img src="assets/images/logo.png" width="1372" height="1164" alt="">
+                </div>
+                <p class="brand-name">Louise Muchardt Schultz</p>
+                <p class="brand-tagline">Digitalt design</p>
+            </a>
+        </div>
+        <nav class="site-nav" aria-label="Hovednavigation">
+            <ul>
+                <li><a href="om-mig.html">Om mig</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><span class="current-page" aria-current="page">Kontakt</span></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" class="contact-main content-width" tabindex="-1">
+        <h1>Kontakt</h1>
+
+        <div class="contact-layout">
+            <section class="contact-info">
+                <h2>Kontakt mig her</h2>
+                <p>Jeg søger praktik, studiejob eller samarbejde indenfor UX/UI, digitalt design, animation, formidling og læring.</p>
+                <p>Du er velkommen til at skrive på:</p>
+                <p><a href="mailto:muchardt@hotmail.com">muchardt@hotmail.com</a></p>
+                <p id="contact-demo-note" class="contact-demo-note">Formularen er kun til demonstration. Kontakt mig gerne direkte via e-mail.</p>
+            </section>
+
+            <!-- Dialogmetoden afsender ingen data, selv hvis scriptet mangler. -->
+            <form class="contact-form" method="dialog" autocomplete="off" spellcheck="false"
+                  aria-label="Demoformular" aria-describedby="contact-demo-note">
+                <div class="contact-field">
+                    <label for="contact-name">Navn</label>
+                    <input id="contact-name" type="text" required>
+                </div>
+                <div class="contact-field">
+                    <label for="contact-email">Din e-mail</label>
+                    <input id="contact-email" type="email" required>
+                </div>
+                <div class="contact-field">
+                    <label for="contact-message">Besked</label>
+                    <textarea id="contact-message" rows="5" required></textarea>
+                </div>
+                <button class="button" type="submit" disabled>Send besked</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-columns content-width">
+            <nav class="footer-nav" aria-label="Navigation i sidefoden">
+                <ul>
+                    <li><a href="om-mig.html">Om mig</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><span class="current-page" aria-current="page">Kontakt</span></li>
+                </ul>
+            </nav>
+            <address class="footer-contact">
+                Kontakt mig på
+                <a href="mailto:muchardt@hotmail.com">muchardt@hotmail.com</a>
+            </address>
+            <ul class="social-links" role="list">
+                <li>
+                    <a href="https://www.youtube.com/@louisemuchardt" target="_blank" rel="noopener">
+                        <img src="assets/images/youtube.png" width="60" height="60" alt="YouTube (åbner i en ny fane)" loading="lazy">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/louise-muchardt-schultz-a0b0285/" target="_blank" rel="noopener">
+                        <img src="assets/images/linkedin.png" width="60" height="60" alt="LinkedIn (åbner i en ny fane)" loading="lazy">
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <small class="copyright">© Louise Muchardt Schultz</small>
+    </footer>
+
+    <dialog class="contact-dialog" aria-labelledby="contact-dialog-title" aria-describedby="contact-dialog-message">
+        <h2 id="contact-dialog-title">Demoformular</h2>
+        <p id="contact-dialog-message">Dette er en test. Din besked er ikke sendt.</p>
+        <div class="contact-dialog-actions">
+            <button type="button" class="contact-dialog-close" autofocus>Luk</button>
+            <a href="index.html">Tilbage til forsiden →</a>
+        </div>
+    </dialog>
+</body>
+</html>

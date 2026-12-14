@@ -476,6 +476,152 @@ a {
     text-align: center;
 }
 
+/* Kontakt: tekst, demoformular og dialog */
+.contact-main {
+    display: grid;
+    align-content: start;
+    gap: 1.875rem;
+    min-block-size: 87.8125rem;
+    padding-block: 3.6875rem 4.3125rem;
+}
+
+.contact-main h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+    text-align: center;
+}
+
+.contact-layout,
+.contact-form,
+.contact-field {
+    display: grid;
+    min-width: 0;
+}
+
+.contact-layout {
+    align-items: start;
+    gap: 2.5rem;
+}
+
+.contact-info {
+    overflow-wrap: anywhere;
+}
+
+.contact-info h2 {
+    margin-bottom: 1.125rem;
+    font-size: 1.5rem;
+    line-height: 1.3333;
+    letter-spacing: -0.04em;
+}
+
+.contact-info p + p {
+    margin-top: 1.5rem;
+}
+
+.contact-info a {
+    text-underline-offset: 0.15em;
+}
+
+.contact-demo-note {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.contact-form {
+    gap: 1.25rem;
+}
+
+.contact-field {
+    gap: 0.5rem;
+}
+
+.contact-field :is(input, textarea) {
+    width: 100%;
+    min-block-size: 3rem;
+    padding: 0.625rem 1rem;
+    border: var(--outline);
+    border-radius: 0.5rem;
+    background-color: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.contact-field textarea {
+    min-block-size: 10rem;
+    resize: vertical;
+}
+
+.contact-form .button {
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.contact-form .button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.contact-dialog {
+    width: min(100% - 2rem, 21.25rem);
+    min-block-size: min(13.875rem, 100dvh - 2rem);
+    max-block-size: calc(100% - 2rem);
+    margin: auto;
+    padding: 0.625rem;
+    border: var(--outline);
+    border-radius: 1.25rem;
+    background-color: var(--ink);
+    color: var(--cream);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.contact-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-dialog::backdrop {
+    background: #372c274d;
+}
+
+.contact-dialog h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.contact-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 0.5rem;
+    margin-top: auto;
+}
+
+.contact-dialog-actions :is(a, button) {
+    padding: 0.625rem;
+    color: inherit;
+    font: inherit;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.contact-dialog-close {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.contact-dialog-actions :focus-visible {
+    outline-color: var(--cream);
+    box-shadow: none;
+}
+
 /* Programmer på forsiden og Om mig */
 .home-tools,
 .about-tools {
@@ -834,6 +980,23 @@ a {
     }
 }
 
+/* Kontakt på mellembredder og desktop */
+@media (min-width: 48rem) {
+    .contact-main {
+        min-block-size: 0;
+    }
+
+    .contact-layout {
+        grid-template-columns: minmax(0, 53fr) minmax(0, 64fr);
+        gap: clamp(2rem, 9.03vw, 8.125rem);
+    }
+
+    .contact-form .button {
+        justify-self: start;
+        min-width: 12.5rem;
+    }
+}
+
 /* Bredt layout */
 @media (min-width: 62rem) {
     body {
@@ -902,6 +1065,31 @@ a {
     .portfolio-main h1 {
         font-size: 3.375rem;
         line-height: 1.1852;
+    }
+
+    .contact-main {
+        gap: 2.5rem;
+        padding-block-start: 6.6875rem;
+    }
+
+    .contact-main h1 {
+        font-size: 3.375rem;
+        line-height: 1.1852;
+    }
+
+    .contact-info {
+        font-size: 1.125rem;
+        line-height: 1.3333;
+    }
+
+    .contact-info h2 {
+        font-size: 2rem;
+        line-height: 1.25;
+    }
+
+    .contact-dialog {
+        width: min(100% - 2rem, 31.25rem);
+        min-block-size: min(12.625rem, 100dvh - 2rem);
     }
 
     .project-card {
@@ -1076,6 +1264,18 @@ a {
     .footer-contact {
         /* Matcher den lodrette placering af kontaktteksten i desktopdesignet. */
         padding-bottom: 2rem;
+    }
+}
+
+@media (min-width: 62rem) and (prefers-reduced-motion: no-preference) {
+    .contact-dialog[open] {
+        animation: contact-dialog-enter 300ms ease-out;
+    }
+}
+
+@keyframes contact-dialog-enter {
+    from {
+        opacity: 0;
     }
 }
 
