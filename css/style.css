@@ -825,6 +825,141 @@ a {
     gap: 2.5rem;
 }
 
+/* GoGreeny: banner, persona og dokumentation af det fiktive website */
+.gogreeny-hero {
+    position: relative;
+    aspect-ratio: 1300 / 641;
+    overflow: hidden;
+}
+
+.gogreeny-hero img {
+    /* Bevar udsnittet fra Figma i begge formater. */
+    position: absolute;
+    inset: -1.69% auto auto -4.62%;
+    width: 109.23%;
+    height: auto;
+}
+
+.gogreeny-persona,
+.gogreeny-gallery {
+    justify-self: center;
+}
+
+.gogreeny-persona {
+    width: min(100%, 53.5625rem);
+}
+
+.gogreeny-persona h2,
+.gogreeny-moodboards figcaption {
+    font-family: var(--heading-font), serif;
+    font-variation-settings: "SOFT" 0, "WONK" 1;
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.gogreeny-persona h2 {
+    margin-block-end: 0.625rem;
+}
+
+.gogreeny-persona img,
+.gogreeny-moodboards img,
+.gogreeny-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.gogreeny-persona img {
+    border: var(--outline);
+}
+
+.gogreeny-process {
+    padding: 1rem 0;
+}
+
+.gogreeny-moodboards,
+.gogreeny-gallery,
+.gogreeny-gallery-front,
+.gogreeny-gallery-subpages,
+.gogreeny-gallery-images {
+    display: grid;
+}
+
+.gogreeny-moodboards {
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.gogreeny-moodboards figure {
+    margin: 0;
+}
+
+.gogreeny-moodboards figcaption {
+    margin-block-end: 0.75rem;
+}
+
+.gogreeny-gallery {
+    width: min(100%, 67.75rem);
+    gap: 1rem;
+    border: var(--outline);
+    background: var(--cream);
+    border-radius: 1.25rem;
+    text-align: center;
+}
+
+.gogreeny-gallery h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.gogreeny-gallery h3 {
+    margin: 0;
+    font-family: var(--heading-font), serif;
+    font-size: 1rem;
+    font-variation-settings: "SOFT" 0, "WONK" 1;
+    line-height: 1.5;
+}
+
+.gogreeny-gallery-front {
+    gap: 1rem;
+    padding-block: 0.5rem;
+}
+
+.gogreeny-gallery-subpages {
+    gap: 0.75rem;
+    padding-block: 2.25rem;
+}
+
+.gogreeny-gallery-images {
+    gap: 6rem;
+}
+
+.gogreeny-gallery img {
+    border-block-end: var(--outline);
+}
+
+.gogreeny-gallery-front img {
+    border-block-end-color: #2c231f;
+}
+
+.gogreeny-results {
+    gap: 2.5rem;
+}
+
+.gogreeny-related h2 {
+    text-align: left;
+}
+
+.gogreeny-related .gogreeny-related-wide {
+    display: none;
+}
+
+.gogreeny-related .gogreeny-related-narrow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
 /* Kontakt: tekst, formular og dialog */
 .contact-main {
     display: grid;
@@ -1339,6 +1474,11 @@ a {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .gogreeny-moodboards,
+    .gogreeny-related .gogreeny-related-narrow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .case-text-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: clamp(2rem, 16.67vw, 15rem);
@@ -1578,6 +1718,52 @@ a {
     }
 
     .billigstyling-related .billigstyling-related-mobile {
+        display: none;
+    }
+
+    .gogreeny-persona h2,
+    .gogreeny-moodboards figcaption {
+        font-size: 2rem;
+        line-height: 1.4375;
+    }
+
+    .gogreeny-process {
+        padding-block: 2rem;
+    }
+
+    .gogreeny-gallery {
+        gap: 2rem;
+    }
+
+    .gogreeny-gallery h2 {
+        font-size: 2.5rem;
+        line-height: 1.4;
+    }
+
+    .gogreeny-gallery h3 {
+        font-size: 2rem;
+        font-weight: 600;
+        line-height: 1.4375;
+    }
+
+    .gogreeny-gallery-front h3 {
+        line-height: 1.3125;
+    }
+
+    .gogreeny-gallery-front {
+        gap: 0.75rem;
+        padding-block: 2.75rem;
+    }
+
+    .gogreeny-results p.gogreeny-result-logo {
+        margin-block-start: 0;
+    }
+
+    .gogreeny-related .gogreeny-related-wide {
+        display: grid;
+    }
+
+    .gogreeny-related .gogreeny-related-narrow {
         display: none;
     }
 
