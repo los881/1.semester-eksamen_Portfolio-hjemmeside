@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://muchardtdesign.dk/Portfolio-1.semester/sitemap.xml
