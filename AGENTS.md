@@ -74,13 +74,12 @@ Skriv læsbar, struktureret og vedligeholdelsesvenlig kode. Forklar tekniske val
 - Angiv relevante billeddimensioner. Brug lazy loading til billeder længere nede på siden, aldrig til det primære synlige billede. Beskriv meningsbærende billeder i `alt`, og brug `alt=""` til dekorative billeder.
 - Brug lokale skrifttyper via `@font-face`, helst WOFF2, med passende fallback. Indlæs kun nødvendige vægte. Spørg ved manglende skrifttyper. Brug ingen eksterne fonttjenester.
 
-## Kontaktsidens demoformular
+## Kontaktformular
 
-- Følg Figma. Som godkendt undtagelse skal du både før afsendelse og i overlayet forklare, at formularen er en demonstration.
-- Ved formularen kan du skrive “Formularen er kun til demonstration. Kontakt mig gerne direkte via e-mail.” Vis kun en bekræftet e-mailadresse.
-- Ved “Send besked” skal HTML-validering være opfyldt, før overlayet åbner. Vis tydeligt “Dette er en test. Din besked er ikke sendt.” Vis ingen succesbekræftelse.
+- Bevar kontaktformularens design. Brug den eksisterende Web3Forms-integration til at sende rigtige beskeder og vis den bekræftede e-mailadresse som alternativ kontaktvej.
+- Validér felterne før afsendelse. Vis først succesdialogen, når tjenesten bekræfter afsendelsen.
 - Brug som udgangspunkt et navngivet `<dialog>` med `showModal()`. Flyt fokus ind i dialogen, tillad lukning med Escape og en tastaturbetjent lukkeknap, og flyt fokus tilbage til udløseren.
-- Bevar feltværdierne ved lukning, så teksten kan kopieres. Send, log eller gem aldrig oplysningerne. Sørg for, at formularen heller ikke kan sende data ved Enter eller uden fungerende JavaScript.
+- Bevar felternes værdier ved fejl, så brugeren kan prøve igen eller kopiere sin besked. Ryd først felterne efter bekræftet afsendelse.
 
 ## Kontrol før aflevering
 
@@ -88,7 +87,7 @@ Brug eksisterende lokale værktøjer og manuel gennemgang. Send ikke kildekode t
 
 - Gennemgå ændringer, HTML, CSS og eventuelt JavaScript. Validér lokalt, når muligt. Kontrollér indlæsning, ressourcer, konsolfejl, navigation, interne links og interaktioner. Skeln mellem kommende sider og reelle fejl.
 - Sammenlign i browseren med begge Figma-frames ved deres faktiske bredder. Test desuden ved 320, 375, 768, 1024, 1440 og 1920 CSS-pixel, når muligt. Se efter vandret rulning, overlap, afskæring og uhensigtsmæssige linjeskift. Testbredderne er ikke faste breakpoints.
-- Kontrollér overskrifter, alt-tekster, kontrast, tastatur, fokus, zoom, labels og fejlmeddelelser. På kontaktsiden skal du også teste ugyldige og gyldige input, lukning, bevarede felter og fravær af dataoverførsel.
+- Kontrollér overskrifter, alt-tekster, kontrast, tastatur, fokus, zoom, labels og fejlmeddelelser. På kontaktsiden skal du også teste validering, afsendelse, fejlhåndtering, bevarede felter ved fejl og fokus efter lukning af succesdialogen.
 - Sammenlign titler og metabeskrivelser på tværs af eksisterende sider. Efter fællesændringer skal du kontrollere berørte sider igen. Ved den syvende side skal du verificere sideantal og alle interne links.
 - Ret fejl inden for opgaven og gentag relevante kontroller. Angiv præcist, hvad du ikke kunne teste og hvorfor. Markér aldrig en udeladt kontrol som udført.
 

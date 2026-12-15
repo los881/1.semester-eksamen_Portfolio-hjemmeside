@@ -42,7 +42,7 @@ async function submitMessage(event) {
         return;
     }
 
-    const data = Object.fromEntries(new FormData(contactForm));
+    const data = new FormData(contactForm);
     setSending(true);
     statusMessage.textContent = "Sender besked …";
 
@@ -50,8 +50,8 @@ async function submitMessage(event) {
     try {
         const response = await fetch(contactForm.action, {
             method: "POST",
-            headers: { Accept: "application/json", "Content-Type": "application/json" },
-            body: JSON.stringify(data),
+            headers: { Accept: "application/json" },
+            body: data,
             signal: AbortSignal.timeout(15000)
         });
         const result = response.ok ? await response.json() : null;
