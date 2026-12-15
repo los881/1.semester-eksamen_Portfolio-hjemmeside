@@ -281,6 +281,13 @@ a {
     text-align: center;
 }
 
+.home-intro > p {
+    width: min(100% - 2 * var(--gutter), 58rem);
+    margin: 0.75rem auto 0;
+    text-align: center;
+    text-wrap: balance;
+}
+
 .keyword-marquee {
     --keyword-font-weight: 300;
     --keyword-gap: 0.625rem;
@@ -1567,6 +1574,10 @@ a {
     .home-intro h1 {
         max-width: 57rem;
         line-height: 1.1852;
+    }
+
+    .home-intro > p {
+        width: min(100% - 2rem, 64rem);
     }
 
     .keyword-marquee {
