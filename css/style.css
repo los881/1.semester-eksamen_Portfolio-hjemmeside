@@ -283,6 +283,8 @@ a {
 
 .keyword-marquee {
     --keyword-font-weight: 300;
+    --keyword-gap: 0.625rem;
+    --keyword-dot-size: 0.2em;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;
@@ -315,7 +317,7 @@ a {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.25rem 0.625rem;
+    gap: 0.25rem var(--keyword-gap);
     width: min(100% - 2rem, 90rem);
     margin-inline: auto;
     /* En tom markør bevarer listesemantikken i Safari. */
@@ -326,13 +328,14 @@ a {
     letter-spacing: -0.04em;
 }
 
-.keywords li + li::before {
+.keywords li + li::before,
+.keyword-strip.is-animated .keywords li::before {
     /* En dekorativ prik adskiller ordene uden ekstra oplæsning. */
     content: "";
     display: inline-block;
-    width: 0.2em;
-    height: 0.2em;
-    margin-inline-end: 0.625rem;
+    width: var(--keyword-dot-size);
+    height: var(--keyword-dot-size);
+    margin-inline-end: var(--keyword-gap);
     border-radius: 50%;
     background: currentColor;
     vertical-align: 0.2em;
@@ -357,10 +360,25 @@ a {
 .keyword-strip.is-animated .keywords {
     flex: 1 0 auto;
     flex-wrap: nowrap;
-    justify-content: space-around;
+    column-gap: 0;
     width: auto;
-    padding-inline: 0.625rem;
     white-space: nowrap;
+}
+
+.keyword-strip.is-animated .keywords li {
+    /* Hvert ord får lige meget luft på begge sider, også når listen vokser. */
+    position: relative;
+    flex: 1 0 auto;
+    padding-inline: calc(var(--keyword-gap) + var(--keyword-dot-size) / 2);
+    text-align: center;
+}
+
+.keyword-strip.is-animated .keywords li::before {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(var(--keyword-dot-size) / -2);
+    margin-inline-end: 0;
+    transform: translateY(-50%);
 }
 
 .keyword-strip:not(.is-animated) .keywords[aria-hidden="true"] {
