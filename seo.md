@@ -4,7 +4,7 @@ Portfolioet har syv statiske HTML-sider. Crawlere kan læse metadata og indhold 
 
 ## Produktionsadresse
 
-Portfolioet skal ligge i `/public_html/Portfolio-1.semester/` på Simply.com. Den konfigurerede SEO-basisadresse er `https://muchardtdesign.dk/Portfolio-1.semester/`. Kør kontrollen med Node.js fra projektmappen.
+Portfolioet skal ligge i `/public_html/Portfolio-1.semester/1.semester-eksamen_Portfolio-hjemmeside-main/` på Simply.com. Den konfigurerede SEO-basisadresse er `https://muchardtdesign.dk/Portfolio-1.semester/1.semester-eksamen_Portfolio-hjemmeside-main/`. Kør kontrollen med Node.js fra projektmappen.
 
 ```powershell
 node update-seo-url.cjs --check

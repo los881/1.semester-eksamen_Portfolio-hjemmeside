@@ -8,7 +8,7 @@ WCAG 2.2 er den normative reference. Kravet om én beskrivende `h1` og danske br
 
 ## 2. Status pr. side
 
-De lokale tests brugte filstierne nedenfor på en midlertidig HTTP-server. Sitemap, canonical-URL’er og JSON-LD bruger den offentlige base `https://muchardtdesign.dk/Portfolio-1.semester/` med samme filnavne. Testen gjaldt den lokale version.
+De lokale tests brugte filstierne nedenfor på en midlertidig HTTP-server. Sitemap, canonical-URL’er og JSON-LD bruger den offentlige base `https://muchardtdesign.dk/Portfolio-1.semester/1.semester-eksamen_Portfolio-hjemmeside-main/` med samme filnavne. Testen gjaldt den lokale version.
 
 | Side | Lokal sti | Oprindelige fund og udførte rettelser | Status efter rettelse |
 |---|---|---|---|

@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://muchardtdesign.dk/Portfolio-1.semester/sitemap.xml
+Sitemap: https://muchardtdesign.dk/Portfolio-1.semester/1.semester-eksamen_Portfolio-hjemmeside-main/sitemap.xml
