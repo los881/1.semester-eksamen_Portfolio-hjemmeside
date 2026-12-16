@@ -139,64 +139,63 @@
 
             <section class="billigstyling-shot-list">
                 <h2 id="shot-list-title">Skudliste</h2>
-                <!-- Roller bevarer tabelrelationerne, når cellerne stables med CSS. -->
-                <table class="shot-list-table" role="table" aria-labelledby="shot-list-title">
-                    <thead role="rowgroup">
-                        <tr role="row">
-                            <th scope="col" role="columnheader">Skud</th>
-                            <th scope="col" role="columnheader">Beskæring</th>
-                            <th scope="col" role="columnheader">Kamera<wbr>vinkel</th>
-                            <th scope="col" role="columnheader">Kamera<wbr>bevægelse</th>
-                            <th scope="col" role="columnheader">Udstyr</th>
-                            <th scope="col" role="columnheader">Lyd og dialog</th>
-                            <th scope="col" role="columnheader">Handling</th>
+                <table class="shot-list-table" aria-labelledby="shot-list-title">
+                    <thead>
+                        <tr>
+                            <th scope="col">Skud</th>
+                            <th scope="col">Beskæring</th>
+                            <th scope="col">Kamera<wbr>vinkel</th>
+                            <th scope="col">Kamera<wbr>bevægelse</th>
+                            <th scope="col">Udstyr</th>
+                            <th scope="col">Lyd og dialog</th>
+                            <th scope="col">Handling</th>
                         </tr>
                     </thead>
-                    <tbody role="rowgroup">
-                        <tr role="row">
-                            <th scope="row" role="rowheader"><span class="shot-list-label" aria-hidden="true">Skud </span>1</th>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Beskæring</span>Total</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Kameravinkel</span>Frø</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Kamerabevægelse</span>Panorering fra venstre mod højre</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Udstyr</span>Gimbal</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Lyd og dialog</span>Hvis du var en bil – hvilken bil var du så?</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Handling</span>Panorering hen over en række biler set i frøperspektiv.</td>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><span class="shot-list-label" aria-hidden="true">Skud </span>1</th>
+                            <td><span class="shot-list-label" aria-hidden="true">Beskæring</span>Total</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Kameravinkel</span>Frø</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Kamerabevægelse</span>Panorering fra venstre mod højre</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Udstyr</span>Gimbal</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Lyd og dialog</span>Hvis du var en bil – hvilken bil var du så?</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Handling</span>Panorering hen over en række biler set i frøperspektiv.</td>
                         </tr>
-                        <tr role="row">
-                            <th scope="row" role="rowheader"><span class="shot-list-label" aria-hidden="true">Skud </span>2</th>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Beskæring</span>Supertotal</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Kameravinkel</span>Fugl</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Kamerabevægelse</span>Ingen</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Udstyr</span>Gimbal</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Lyd og dialog</span>Hos BilligStyling er der udstyr til alle biler.</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Handling</span>Rækken af biler set oppefra. En hånd kommer ind i billedet og vælger en bil. Hånden kører afsted med bilen.</td>
+                        <tr>
+                            <th scope="row"><span class="shot-list-label" aria-hidden="true">Skud </span>2</th>
+                            <td><span class="shot-list-label" aria-hidden="true">Beskæring</span>Supertotal</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Kameravinkel</span>Fugl</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Kamerabevægelse</span>Ingen</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Udstyr</span>Gimbal</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Lyd og dialog</span>Hos BilligStyling er der udstyr til alle biler.</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Handling</span>Rækken af biler set oppefra. En hånd kommer ind i billedet og vælger en bil. Hånden kører afsted med bilen.</td>
                         </tr>
-                        <tr role="row">
-                            <th scope="row" role="rowheader"><span class="shot-list-label" aria-hidden="true">Skud </span>3</th>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Beskæring</span>Ultranær</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Kameravinkel</span>Øjenhøjde</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Kamerabevægelse</span>Ingen</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Udstyr</span>Tripod</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Lyd og dialog</span>Lige fra fede hjulkapsler …</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Handling</span>Nærbillede af bilens hjulkapsel.</td>
+                        <tr>
+                            <th scope="row"><span class="shot-list-label" aria-hidden="true">Skud </span>3</th>
+                            <td><span class="shot-list-label" aria-hidden="true">Beskæring</span>Ultranær</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Kameravinkel</span>Øjenhøjde</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Kamerabevægelse</span>Ingen</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Udstyr</span>Tripod</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Lyd og dialog</span>Lige fra fede hjulkapsler …</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Handling</span>Nærbillede af bilens hjulkapsel.</td>
                         </tr>
-                        <tr role="row">
-                            <th scope="row" role="rowheader"><span class="shot-list-label" aria-hidden="true">Skud </span>4</th>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Beskæring</span>Nær</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Kameravinkel</span>Øjenhøjde</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Kamerabevægelse</span>Ingen</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Udstyr</span>Tripod</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Lyd og dialog</span>… til luftfriskere i alle farver og dufte.</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Handling</span>Nærbillede af bilens forrude. Her hænger luftfriskere i forskellige farver. Hånden kommer ind og viser luftfriskerne frem.</td>
+                        <tr>
+                            <th scope="row"><span class="shot-list-label" aria-hidden="true">Skud </span>4</th>
+                            <td><span class="shot-list-label" aria-hidden="true">Beskæring</span>Nær</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Kameravinkel</span>Øjenhøjde</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Kamerabevægelse</span>Ingen</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Udstyr</span>Tripod</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Lyd og dialog</span>… til luftfriskere i alle farver og dufte.</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Handling</span>Nærbillede af bilens forrude. Her hænger luftfriskere i forskellige farver. Hånden kommer ind og viser luftfriskerne frem.</td>
                         </tr>
-                        <tr role="row">
-                            <th scope="row" role="rowheader"><span class="shot-list-label" aria-hidden="true">Skud </span>5</th>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Beskæring</span>Total</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Kameravinkel</span>Øjenhøjde</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Kamerabevægelse</span>Ingen</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Udstyr</span>Tripod</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Lyd og dialog</span>Bestil dit biludstyr hos BilligStyling og få lige den bil, du har lyst til. Lydeffekt med billyd.</td>
-                            <td role="cell"><span class="shot-list-label" aria-hidden="true">Handling</span>Hånden kommer kørende med bilen gennem billedet.</td>
+                        <tr>
+                            <th scope="row"><span class="shot-list-label" aria-hidden="true">Skud </span>5</th>
+                            <td><span class="shot-list-label" aria-hidden="true">Beskæring</span>Total</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Kameravinkel</span>Øjenhøjde</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Kamerabevægelse</span>Ingen</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Udstyr</span>Tripod</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Lyd og dialog</span>Bestil dit biludstyr hos BilligStyling og få lige den bil, du har lyst til. Lydeffekt med billyd.</td>
+                            <td><span class="shot-list-label" aria-hidden="true">Handling</span>Hånden kommer kørende med bilen gennem billedet.</td>
                         </tr>
                     </tbody>
                 </table>
