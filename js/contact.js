@@ -5,30 +5,55 @@ const closeButton = contactDialog.querySelector(".contact-dialog-close");
 const statusMessage = contactForm.querySelector(".contact-status");
 const accessKey = contactForm.elements.namedItem("access_key");
 const honeypot = contactForm.elements.namedItem("botcheck");
-const textFields = [
+const requiredFields = [
     contactForm.elements.namedItem("name"),
+    contactForm.elements.namedItem("email"),
     contactForm.elements.namedItem("message")
 ];
+let isSending = false;
 
 function setSending(sending) {
-    sendButton.disabled = sending;
-    contactForm.querySelectorAll(".contact-field :is(input, textarea)").forEach((field) => {
+    isSending = sending;
+    // Knappen kan beholde tastaturfokus under afsendelsen.
+    sendButton.setAttribute("aria-disabled", String(sending));
+    requiredFields.forEach((field) => {
         field.readOnly = sending;
     });
+}
+
+function validateField(field) {
+    const error = document.getElementById(`${field.id}-error`);
+    let message = "";
+    if (!field.value.trim()) {
+        message = "Udfyld dette felt.";
+    } else if (field.validity.typeMismatch) {
+        message = "Indtast en e-mailadresse i formatet navn@eksempel.dk.";
+    }
+
+    error.textContent = message;
+    error.hidden = !message;
+    if (message) {
+        field.setAttribute("aria-invalid", "true");
+        field.setAttribute("aria-describedby", error.id);
+    } else {
+        field.removeAttribute("aria-invalid");
+        field.removeAttribute("aria-describedby");
+    }
+    return !message;
 }
 
 async function submitMessage(event) {
     event.preventDefault();
 
-    if (sendButton.disabled) {
+    if (isSending) {
         return;
     }
 
     statusMessage.textContent = "";
-    textFields.forEach((field) => {
-        field.setCustomValidity(field.value.trim() ? "" : "Udfyld dette felt.");
-    });
-    if (!contactForm.reportValidity()) {
+    const invalidFields = requiredFields.filter((field) => !validateField(field));
+    if (invalidFields.length) {
+        statusMessage.textContent = "Ret de markerede felter, og prøv igen.";
+        invalidFields[0].focus();
         return;
     }
 
@@ -91,10 +116,15 @@ function closeOnBackdrop(event) {
     }
 }
 
-textFields.forEach((field) => {
-    field.addEventListener("input", () => field.setCustomValidity(""));
+requiredFields.forEach((field) => {
+    field.addEventListener("input", () => {
+        if (field.hasAttribute("aria-invalid")) {
+            validateField(field);
+        }
+    });
 });
 
+contactForm.noValidate = true;
 contactForm.addEventListener("submit", submitMessage);
 contactDialog.addEventListener("click", closeOnBackdrop);
 closeButton.addEventListener("click", () => contactDialog.close());

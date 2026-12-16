@@ -171,7 +171,7 @@ a {
     margin-inline: auto;
 }
 
-/* Sidehoved og vandret navigation */
+/* Sidehoved og navigation */
 .brand {
     display: grid;
     justify-items: center;
@@ -220,9 +220,7 @@ a {
 }
 
 .site-nav {
-    overflow-x: auto;
     border: var(--outline-width) solid var(--ink);
-    scrollbar-width: none;
     font-size: 1.25rem;
     font-weight: 600;
     line-height: 1.4;
@@ -231,8 +229,8 @@ a {
 
 .site-nav ul {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
-    min-width: max-content;
     max-width: 90rem;
     margin-inline: auto;
     padding: 0.125rem 1rem;
@@ -240,6 +238,7 @@ a {
 
 .site-nav li {
     flex: 1 1 0;
+    min-width: max-content;
     list-style: none;
 }
 
@@ -252,7 +251,6 @@ a {
 
 .site-nav :is(a, .current-page) {
     padding: 0.9375rem 0.625rem;
-    white-space: nowrap;
 }
 
 .site-nav .current-page,
@@ -709,6 +707,12 @@ a {
     background: var(--ink);
 }
 
+.billigstyling-video:focus-within {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--cream);
+}
+
 .billigstyling-video-toggle {
     /* Det nederste felt til browserens kontrolbjælke holdes frit. */
     position: absolute;
@@ -775,6 +779,27 @@ a {
     line-height: 1.3333;
 }
 
+.billigstyling-transcript {
+    text-align: start;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.billigstyling-transcript summary {
+    min-block-size: 1.5rem;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+}
+
+.billigstyling-transcript ol {
+    padding-inline-start: 1.5rem;
+}
+
+.billigstyling-transcript li + li {
+    margin-block-start: 0.5rem;
+}
+
 .billigstyling-text-grid {
     gap: 2rem;
 }
@@ -794,15 +819,11 @@ a {
     gap: 2.5rem;
 }
 
-.billigstyling-persona,
-.billigstyling-shot-list img {
+.billigstyling-persona {
     display: block;
     width: 100%;
     height: auto;
     border: var(--outline-width) solid var(--ink);
-}
-
-.billigstyling-persona {
     margin-block-start: 2.5rem;
 }
 
@@ -818,20 +839,35 @@ a {
     line-height: 1.25;
 }
 
-.billigstyling-shot-list img {
-    /* Beskær billedets egen overskrift, så tabellen vises under HTML-overskriften. */
-    aspect-ratio: 647 / 490;
-    object-fit: cover;
-    object-position: center bottom;
+.shot-list-scroll-hint {
+    margin-block-end: 0.5rem;
+    font-size: 1rem;
 }
 
-.billigstyling-shot-list-text {
-    /* Skudlistens tabel er tilgængelig for skærmlæsere ved siden af Figma-billedet. */
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
-    overflow: hidden;
+.shot-list-scroll {
+    /* Bevar relationerne mellem kolonnerne uden at gøre hele siden vandret. */
+    overflow-x: auto;
+}
+
+.shot-list-scroll table {
+    width: 100%;
+    min-width: 42rem;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 1rem;
+    overflow-wrap: normal;
+    text-align: start;
+}
+
+.shot-list-scroll :is(th, td) {
+    padding: 0.375rem 0.5rem;
+    border: 1px solid var(--ink);
+    text-align: start;
+    vertical-align: top;
+}
+
+.shot-list-scroll :is(th, td):nth-last-child(-n + 2) {
+    min-width: 11rem;
 }
 
 .billigstyling-process {
@@ -1058,6 +1094,14 @@ a {
     gap: 0.5rem;
 }
 
+.contact-field-error {
+    font-weight: 600;
+}
+
+.contact-field-error[hidden] {
+    display: none;
+}
+
 .contact-field :is(input, textarea) {
     width: 100%;
     min-block-size: 3rem;
@@ -1079,7 +1123,7 @@ a {
     cursor: pointer;
 }
 
-.contact-form .button:disabled {
+.contact-form .button:is(:disabled, [aria-disabled="true"]) {
     opacity: 0.65;
     cursor: default;
 }
